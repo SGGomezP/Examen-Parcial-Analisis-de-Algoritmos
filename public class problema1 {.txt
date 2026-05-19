@@ -1,0 +1,22 @@
+public class problema1 {
+    
+    public static void main(String[] args) {
+        int[] arreglo1 = {1, 2, 3, 5, 8};
+        int[] arreglo2 = {1, 4, 2, 8};
+        // imprime true o false 
+        System.out.println(verificador(arreglo1, 0)); 
+        System.out.println(verificador(arreglo2, 0)); 
+    }
+    // funcion recursiva 
+    public static boolean verificador(int[] arreglo, int indice) {
+        //si llegamos a la ultima posicion está ordenado
+        if (indice == arreglo.length - 1) {
+            return true;
+        }
+        //si un numero es mayor entonces no esta ordenado
+        if (arreglo[indice] > arreglo[indice + 1]) {
+            return false;
+        }
+        return verificador(arreglo, indice + 1);
+    }
+}
