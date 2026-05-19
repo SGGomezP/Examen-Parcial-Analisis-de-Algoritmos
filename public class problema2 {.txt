@@ -1,0 +1,39 @@
+public class problema2 {
+
+    public static void main(String[] args) {
+        int[] arreglo = {8, 3, 10, 5, 7};
+        int[] resultado = buscar(arreglo, 0, arreglo.length - 1);
+        //nos devuelve el mas grande, el segundo mas grande
+        System.out.println("El segundo mas grande es: " + resultado[1]);
+    }
+    public static int[] buscar(int[] arreglo, int inicio, int fin) {
+        //caso base 1
+        //como no hay segundo mayor ponemos un numero muuuuy pequeño para rellenar
+        if (inicio == fin) {
+            return new int[]{arreglo[inicio], -2147483648}; 
+        }
+        //caso base 2
+        if (fin - inicio == 1) {
+            if (arreglo[inicio] > arreglo[fin]) {
+                return new int[]{arreglo[inicio], arreglo[fin]};
+            } else {
+                return new int[]{arreglo[fin], arreglo[inicio]};
+            }
+        }
+        //dividir
+        int mitad = (inicio + fin) / 2;
+        int[] izq = buscar(arreglo, inicio, mitad);
+        int[] der = buscar(arreglo, mitad + 1, fin);
+        //combinar izq y der
+        int maximo;
+        int segundo;
+        if (izq[0] > der[0]) {
+            maximo = izq[0];
+            if (izq[1] > der[0]) {
+                segundo = izq[1];
+            } else {
+                segundo = der[0];
+            }
+        return new int[]{maximo, segundo};
+    }
+}
