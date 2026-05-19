@@ -1,0 +1,59 @@
+public class problema3 {
+
+    public static void main(String[] args) {
+        int[] arreglo = {3, 1, 2};
+        System.out.println("inversiones: " + buscar(arreglo, 0, arreglo.length - 1));
+    }
+    //funcion principal
+    public static int buscar(int[] arreglo, int inicio, int fin) {
+        //caso base
+        if (inicio >= fin) {
+            return 0;
+        }
+        int mitad = (inicio + fin) / 2;
+
+        int izq = buscar(arreglo, inicio, mitad);
+        int der = buscar(arreglo, mitad + 1, fin);
+        int comb = combinar(arreglo, inicio, mitad, fin);
+        //retorna la suma de todas las inversiones
+        return izq + der + comb;
+    }
+    //para unir las partes ordenadas y contar las mixtas
+    public static int combinar(int[] arreglo, int inicio, int mitad, int fin) {
+        int[] temp = new int[fin - inicio + 1];
+        int i = inicio;
+        int j = mitad + 1;
+        int k = 0;
+        int inv = 0;
+        //comparamos 
+        while (i <= mitad && j <= fin) {
+            if (arreglo[i] <= arreglo[j]) {
+                temp[k] = arreglo[i];
+                i++;
+            } else {
+                temp[k] = arreglo[j];
+                //detecta si la izquierda es menor
+                inv = inv + (mitad - i + 1);
+                j++;
+            }
+            k++;
+        }
+        //copia los elementos sueltos de la izqueirda
+        while (i <= mitad) {
+            temp[k] = arreglo[i];
+            i++;
+            k++;
+        }
+        //ahora copia lo de la derecha
+        while (j <= fin) {
+            temp[k] = arreglo[j];
+            j++;
+            k++;
+        }
+        //devuelve ya ordenados
+        for (int x = 0; x < temp.length; x++) {
+            arreglo[inicio + x] = temp[x];
+        }
+        return inv;
+    }
+}
